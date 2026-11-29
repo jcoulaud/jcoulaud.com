@@ -1,0 +1,65 @@
+---
+import Head from "../components/Head.astro";
+import ProjectRow from "../components/ProjectRow.astro";
+import TopBar from "../components/TopBar.astro";
+import { projects, socials } from "../data/projects";
+import { catalog } from "../lib/catalog";
+
+const description = "Julien Coulaud has built side projects for about 15 years.";
+const url = Astro.site!;
+// Tells search engines who the page is about and where else to find him.
+const person = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Julien Coulaud",
+  url: url.href,
+  image: new URL("/apple-touch-icon.png", url).href,
+  description,
+  sameAs: socials.map((s) => s.url),
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <Head title="Julien Coulaud" description={description} url={url} />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(person)} />
+  </head>
+  <body>
+    <TopBar />
+
+    <main id="top">
+      <section class="intro">
+        <p class="mono count">Side projects <sup>({projects.length})</sup></p>
+        <p class="lede">I build things for the internet. About 15 years of them. I don't remember most.</p>
+      </section>
+
+      <div class="sections" data-sections>
+        {
+          catalog.map((section) => (
+            <section class="section" aria-labelledby={`section-${section.status}`}>
+              <h2 class="label mono" id={`section-${section.status}`}>
+                {section.label} ({section.entries.length})
+              </h2>
+              <ol class="index">
+                {section.entries.map((entry) => (
+                  <ProjectRow entry={entry} />
+                ))}
+              </ol>
+            </section>
+          ))
+        }
+      </div>
+    </main>
+
+    <div class="peek" data-peek aria-hidden="true">
+      <div class="peek-frame" data-peek-frame></div>
+      <p class="peek-text" data-peek-text></p>
+    </div>
+
+    <script>
+      import { mount } from "../scripts/main";
+      mount();
+    </script>
+  </body>
+</html>

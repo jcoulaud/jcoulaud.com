@@ -1,0 +1,74 @@
+---
+import Head from "../components/Head.astro";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <Head title="Not found · Julien Coulaud" description="This page does not exist, or I don't remember it." />
+  </head>
+  <body>
+    <header class="bar mono">
+      <a href="/" class="who">Julien Coulaud</a>
+      <span></span>
+      <a href="/" class="back">Back to the index</a>
+    </header>
+
+    <main>
+      <section class="intro">
+        <h1 class="mono count">Error <sup>(404)</sup></h1>
+        <p class="lede">This page is not here. Maybe it was one of the side projects I forgot.</p>
+      </section>
+
+      <section class="section" aria-labelledby="forgotten">
+        <h2 class="label mono" id="forgotten">Forgotten (1)</h2>
+        <ol class="index">
+          <li class="row forgotten">
+            <a class="item" href="/">
+              <span class="name">Untitled</span>
+              <span class="meta mono">
+                <span>c.????</span>
+                <span class="state">Forgotten</span>
+              </span>
+            </a>
+          </li>
+        </ol>
+      </section>
+    </main>
+  </body>
+</html>
+
+<style>
+  .back {
+    justify-self: end;
+    color: var(--muted);
+    transition: color 0.2s;
+  }
+
+  .back:hover {
+    color: var(--ink);
+  }
+
+  /* The one name fades like an old project, and comes back when you point at it. */
+  .forgotten {
+    animation: forget 14s ease-in forwards;
+  }
+
+  .forgotten:is(:hover, :focus-within) {
+    animation: none;
+    opacity: 1;
+  }
+
+  @keyframes forget {
+    to {
+      opacity: 0.12;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .forgotten {
+      animation: none;
+      opacity: 0.4;
+    }
+  }
+</style>

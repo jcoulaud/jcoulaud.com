@@ -1,0 +1,61 @@
+---
+import "@fontsource-variable/geist";
+import "@fontsource-variable/geist-mono";
+import geist from "@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url";
+import "../styles/global.css";
+import { socials } from "../data/projects";
+
+interface Props {
+  title: string;
+  description: string;
+  /** The page's address. Without it, the page asks not to be indexed and has no share card. */
+  url?: URL;
+}
+
+const { title, description, url } = Astro.props;
+const x = socials.find((s) => s.name === "X")!;
+const handle = `@${new URL(x.url).pathname.slice(1)}`;
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>{title}</title>
+<meta name="description" content={description} />
+<meta name="color-scheme" content="light dark" />
+<link rel="preload" href={geist} as="font" type="font/woff2" crossorigin />
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+<link rel="icon" href="/favicon-64.png" type="image/png" sizes="64x64" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+{
+  url ? (
+    <>
+      <link rel="canonical" href={url} />
+      <meta property="og:type" content="website" />
+      <meta property="og:url" content={url} />
+      <meta property="og:title" content={title} />
+      <meta property="og:description" content={description} />
+      <meta property="og:image" content={new URL("/og.png", url)} />
+      <meta property="og:image:width" content="1200" />
+      <meta property="og:image:height" content="630" />
+      <meta name="twitter:card" content="summary_large_image" />
+      <meta name="twitter:site" content={handle} />
+    </>
+  ) : (
+    <meta name="robots" content="noindex" />
+  )
+}
+<script is:inline>
+  // Before the first paint, so the page does not flash: the saved theme or the system's, and the saved view.
+  (() => {
+    const root = document.documentElement;
+    let theme = null;
+    let view = null;
+    try {
+      theme = localStorage.getItem("theme");
+      view = localStorage.getItem("view");
+    } catch {}
+    const dark = theme ? theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    root.dataset.theme = dark ? "dark" : "light";
+    if (view === "list") root.dataset.view = "list";
+  })();
+</script>

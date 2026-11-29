@@ -1,0 +1,29 @@
+---
+import { socials } from "../data/projects";
+import ThemeToggle from "./ThemeToggle.astro";
+---
+
+<header class="bar mono">
+  <a href="#top" class="who" data-who aria-label="Julien Coulaud, back to the top">
+    <img class="face" src="/favicon-64.png" alt="" width="22" height="22" />
+    <span class="who-name" data-who-name aria-hidden="true">Julien Coulaud</span>
+  </a>
+  <div class="views" role="group" aria-label="View">
+    <button type="button" data-set-view="index" aria-pressed="true">Index</button><span aria-hidden="true">,</span>
+    <button type="button" data-set-view="list" aria-pressed="false">List</button>
+  </div>
+  <div class="end">
+    <ul class="elsewhere">
+      {
+        socials.map((s) => (
+          <li>
+            <a href={s.url} target="_blank" rel="me noopener">
+              {s.name}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <ThemeToggle />
+  </div>
+</header>

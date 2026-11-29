@@ -1,0 +1,20 @@
+---
+// A sun in the light theme. In the dark theme its rays fold away and a shadow slides over it: a moon.
+---
+
+<button type="button" class="theme" data-theme-toggle aria-label="Switch to the dark theme">
+  <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+    <mask id="eclipse">
+      <rect width="24" height="24" fill="#fff"></rect>
+      <circle class="bite" cx="25" cy="3" r="7" fill="#000"></circle>
+    </mask>
+    <circle class="core" cx="12" cy="12" r="5" fill="currentColor" mask="url(#eclipse)"></circle>
+    <path
+      class="rays"
+      d="M12 1.5v2.2M12 20.3v2.2M1.5 12h2.2M20.3 12h2.2M4.6 4.6l1.5 1.5M17.9 17.9l1.5 1.5M4.6 19.4l1.5-1.5M17.9 6.1l1.5-1.5"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"></path>
+  </svg>
+</button>

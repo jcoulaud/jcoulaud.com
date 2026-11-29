@@ -1,0 +1,37 @@
+---
+import type { Entry } from "../lib/catalog";
+
+interface Props {
+  entry: Entry;
+}
+
+const { entry } = Astro.props;
+const { project } = entry;
+// A project without a link is plain text. It still shows its preview on hover.
+const Item = project.url ? "a" : "div";
+const link = project.url ? { href: project.url, target: "_blank", rel: "noopener" } : {};
+---
+
+<li class="row" style={`--memory: ${entry.memory}`}>
+  <Item class="item" {...link} data-shot={entry.shot} data-icon={entry.icon} data-tint={entry.tint}>
+    <span class="n mono" aria-hidden="true">N°{entry.number}</span>
+    <span class="name">{project.name}</span>
+    <span class="meta mono">
+      <span>{project.year}</span>
+      <span class:list={["state", project.status]}>{entry.status}</span>
+    </span>
+    <span class="text">{project.text}</span>
+    {
+      project.url ? (
+        <span class="go mono">
+          <span aria-hidden="true">↗</span>
+          <span class="visually-hidden">(opens in a new tab)</span>
+        </span>
+      ) : (
+        <span class="go mono" aria-hidden="true">
+          —
+        </span>
+      )
+    }
+  </Item>
+</li>
