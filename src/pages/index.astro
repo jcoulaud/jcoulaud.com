@@ -2,10 +2,10 @@
 import Head from "../components/Head.astro";
 import ProjectRow from "../components/ProjectRow.astro";
 import TopBar from "../components/TopBar.astro";
-import { projects, socials } from "../data/projects";
+import { projects, socials, tagline } from "../data/projects";
 import { catalog } from "../lib/catalog";
 
-const description = "Julien Coulaud has built side projects for about 15 years.";
+const description = tagline;
 const url = Astro.site!;
 // Tells search engines who the page is about and where else to find him.
 const person = {
@@ -31,7 +31,7 @@ const person = {
     <main id="top">
       <section class="intro">
         <p class="mono count">Side projects <sup>({projects.length})</sup></p>
-        <p class="lede">I build things for the internet. About 15 years of them. I don't remember most.</p>
+        <p class="lede">{tagline}</p>
       </section>
 
       <div class="sections" data-sections>

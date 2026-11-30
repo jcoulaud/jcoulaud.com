@@ -207,6 +207,9 @@ export const projects: readonly Project[] = [
   },
 ];
 
+/** The line under my name on the page, in the share card and in its image. */
+export const tagline = "I build things for the internet. About 15 years of them. I don't remember most.";
+
 export const socials = [
   { name: "X", url: "https://x.com/JulienCoulaud" },
   { name: "GitHub", url: "https://github.com/jcoulaud" },

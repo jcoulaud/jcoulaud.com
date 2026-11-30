@@ -1,24 +1,28 @@
 // Renders public/og.png, the 1200 by 630 image that X and LinkedIn show for a shared link.
-// It lists the first names of the index. Run `bun run og` after the top of the list changes.
+// It shows the tagline. Run `bun run og` after the tagline changes.
 import { readFileSync } from "node:fs";
 import { launch } from "./browser";
-import { ordered, projects } from "../src/data/projects";
+import { tagline } from "../src/data/projects";
 
-const font = (pkg: string, file: string) =>
-  "data:font/woff2;base64," + readFileSync(`node_modules/@fontsource-variable/${pkg}/files/${file}`).toString("base64");
+const file = (path: string, type: string) => `data:${type};base64,` + readFileSync(path).toString("base64");
+const font = (pkg: string, name: string) =>
+  file(`node_modules/@fontsource-variable/${pkg}/files/${name}`, "font/woff2");
 
-const names = ordered.slice(0, 6).map((p) => p.name);
+// The first sentence in ink, the rest muted.
+const [first, ...rest] = tagline.split(/(?<=\.) /);
 const html = `<!doctype html><html><head><style>
 @font-face { font-family: G; src: url(${font("geist", "geist-latin-wght-normal.woff2")}); font-weight: 100 900; }
 @font-face { font-family: M; src: url(${font("geist-mono", "geist-mono-latin-wght-normal.woff2")}); font-weight: 100 900; }
-body { margin: 0; width: 1200px; height: 630px; background: #ecebe6; color: #121211; font-family: G; overflow: hidden; position: relative; }
-.bar { position: absolute; top: 40px; left: 56px; right: 56px; display: flex; justify-content: space-between; font: 450 18px M; letter-spacing: .02em; text-transform: uppercase; }
-.bar span:last-child { color: #8b8880; }
-ol { position: absolute; left: 50px; top: 110px; margin: 0; padding: 0; list-style: none; }
-li { font-weight: 600; font-size: 112px; line-height: .94; letter-spacing: -.055em; white-space: nowrap; }
+body { margin: 0; width: 1200px; height: 630px; box-sizing: border-box; padding: 56px 64px 64px; background: #0f0f0e; color: #ecebe6; font-family: G; display: flex; flex-direction: column; justify-content: space-between; }
+.bar { display: flex; justify-content: space-between; align-items: center; font: 450 30px M; letter-spacing: .02em; text-transform: uppercase; }
+.who { display: flex; align-items: center; gap: 22px; }
+.who img { width: 80px; height: 80px; border-radius: 50%; }
+.bar span:last-child { color: #8f8c85; text-transform: none; }
+p { margin: 0; font-weight: 600; font-size: 80px; line-height: 1; letter-spacing: -.045em; text-wrap: balance; }
+p span { color: #8f8c85; }
 </style></head><body>
-<div class="bar"><span>Julien Coulaud</span><span>Side projects (${projects.length})</span></div>
-<ol>${names.map((n, i) => `<li style="opacity:${Math.max(0.12, 1 - i * 0.2)}">${n}</li>`).join("")}</ol>
+<div class="bar"><span class="who"><img src="${file("assets/avatar.jpg", "image/jpeg")}" />Julien Coulaud</span><span>jcoulaud.com</span></div>
+<p>${first} <span>${rest.join(" ")}</span></p>
 </body></html>`;
 
 const browser = await launch();
