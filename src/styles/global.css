@@ -4,7 +4,6 @@
   --ink: light-dark(#121211, #ecebe6);
   --muted: light-dark(#6b6860, #8f8c85);
   --line: light-dark(rgb(18 18 17 / 0.12), rgb(236 235 230 / 0.12));
-  --live: #22c55e;
   --sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
   --mono: "Geist Mono Variable", ui-monospace, monospace;
   --pad: clamp(16px, 2.2vw, 28px);
@@ -327,11 +326,6 @@ main {
   color: var(--muted);
 }
 
-.state.active::before {
-  content: "● " / "";
-  color: var(--live);
-}
-
 .n {
   display: none;
 }
@@ -492,6 +486,7 @@ main {
   max-width: 100%;
   margin-top: 10px;
   padding: 14px 16px;
+  border-radius: 6px;
   background: var(--ink);
   color: var(--paper);
   font-size: clamp(17px, 1.4vw, 21px);
