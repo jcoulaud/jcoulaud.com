@@ -1,11 +1,9 @@
 // Shapes the projects for the page at build time.
 import { existsSync } from "node:fs";
-import { ordered, projects, sections, slug, type Project } from "../data/projects";
+import { projects, sections, slug, type Project } from "../data/projects";
 
 export interface Entry {
   project: Project;
-  /** The position on the page, counted down from the total, as "24". */
-  number: string;
   /** The status as shown on the page, as "Sold 2017". */
   status: string;
   /** From 0.2 to 1: older projects fade, because I don't remember most of them. */
@@ -37,7 +35,6 @@ function entry(p: Project, label: string): Entry {
   const shot = `/shots/${slug(p)}.jpg`;
   return {
     project: p,
-    number: String(ordered.length - ordered.indexOf(p)).padStart(2, "0"),
     status: p.status === "acquired" && p.sold ? `${label} ${p.sold}` : label,
     memory: memory(p),
     shot: existsSync(`public${shot}`) ? shot : undefined,

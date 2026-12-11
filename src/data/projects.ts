@@ -256,8 +256,5 @@ export const sections: readonly { status: Status; label: string }[] = [
   { status: "discontinued", label: "Archived" },
 ];
 
-/** Every project in page order: by section, then in the order of `projects`. */
-export const ordered = sections.flatMap(({ status }) => projects.filter((p) => p.status === status));
-
 /** The file name of a project's screenshot: the name in lower case, with hyphens for spaces. */
 export const slug = (p: Project) => p.name.toLowerCase().replaceAll(" ", "-");
