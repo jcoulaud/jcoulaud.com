@@ -36,6 +36,14 @@ export const projects: readonly Project[] = [
     url: "https://dinghy.chat",
   },
   {
+    name: "AI Token Usage",
+    year: 2026,
+    status: "active",
+    icon: "ai-token-usage.svg",
+    text: "Shows your Claude Code, Codex and Antigravity limits in the Mac menu bar, and when each one resets.",
+    url: "https://aitokenusage.app",
+  },
+  {
     name: "Accordic",
     year: 2026,
     status: "active",
