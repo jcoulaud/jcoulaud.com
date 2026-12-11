@@ -14,7 +14,6 @@ const link = project.url ? { href: project.url, target: "_blank", rel: "noopener
 
 <li class="row" style={`--memory: ${entry.memory}`}>
   <Item class="item" {...link} data-shot={entry.shot} data-icon={entry.icon} data-tint={entry.tint}>
-    <span class="n mono" aria-hidden="true">N°{entry.number}</span>
     <span class="name">{project.name}</span>
     <span class="meta mono">
       <span>{project.year}</span>

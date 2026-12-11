@@ -36,6 +36,14 @@ export const projects: readonly Project[] = [
     url: "https://dinghy.chat",
   },
   {
+    name: "AI Token Usage",
+    year: 2026,
+    status: "active",
+    icon: "ai-token-usage.svg",
+    text: "Shows your Claude Code, Codex and Antigravity limits in the Mac menu bar, and when each one resets.",
+    url: "https://aitokenusage.app",
+  },
+  {
     name: "Accordic",
     year: 2026,
     status: "active",
@@ -247,9 +255,6 @@ export const sections: readonly { status: Status; label: string }[] = [
   { status: "acquired", label: "Sold" },
   { status: "discontinued", label: "Archived" },
 ];
-
-/** Every project in page order: by section, then in the order of `projects`. */
-export const ordered = sections.flatMap(({ status }) => projects.filter((p) => p.status === status));
 
 /** The file name of a project's screenshot: the name in lower case, with hyphens for spaces. */
 export const slug = (p: Project) => p.name.toLowerCase().replaceAll(" ", "-");

@@ -326,10 +326,6 @@ main {
   color: var(--muted);
 }
 
-.n {
-  display: none;
-}
-
 /* In the index view, the description and the new tab note are read by screen readers but not shown. */
 :root:not([data-view="list"]) :is(.text, .go) {
   position: absolute;
@@ -354,7 +350,7 @@ main {
   text-underline-offset: 0.08em;
 }
 
-/* List view: a numbered table. */
+/* List view: a table. */
 [data-view="list"] .row {
   opacity: 1;
   border-top: 1px solid var(--line);
@@ -374,20 +370,12 @@ main {
 
 [data-view="list"] .item {
   display: grid;
-  grid-template-columns: 64px minmax(140px, 1.1fr) 2fr 130px 20px;
-  grid-template-areas: "n name text meta go";
+  grid-template-columns: minmax(140px, 1.1fr) 2fr 130px 20px;
+  grid-template-areas: "name text meta go";
   align-items: baseline;
   gap: 16px;
   width: 100%;
   padding: 12px 0;
-}
-
-[data-view="list"] .n {
-  display: block;
-}
-
-[data-view="list"] .n {
-  grid-area: n;
 }
 
 [data-view="list"] .name {
@@ -615,10 +603,10 @@ main {
   }
 
   [data-view="list"] .item {
-    grid-template-columns: 44px 1fr auto;
+    grid-template-columns: 1fr auto;
     grid-template-areas:
-      "n name meta"
-      ". text text";
+      "name meta"
+      "text text";
     gap: 4px 12px;
   }
 
