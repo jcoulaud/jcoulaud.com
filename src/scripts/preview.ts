@@ -6,17 +6,14 @@ const EDGE = 12;
 const TOP = 60;
 
 /**
- * The card that previews a project: its screenshot, or its icon on a gradient, and its description.
+ * The card shows the project screenshot or its icon on a gradient.
  * With a mouse it trails the pointer and sits beside the name that has keyboard focus.
- * On a touch screen it sits at the bottom: the first tap on a name shows it, the second opens the project.
+ * Touch links use the browser’s native single tap.
  */
 export function preview() {
-  const card = createCard();
-  if (matchMedia("(pointer: fine)").matches) {
-    follow(card);
-    // Once the pointer reaches the list, load every screenshot, so no preview opens on an empty frame.
-    $("[data-sections]").addEventListener("pointerenter", preload, { once: true });
-  } else touch(card);
+  if (!matchMedia("(any-hover: hover)").matches) return;
+  follow(createCard());
+  $("[data-sections]").addEventListener("pointerenter", preload, { once: true });
 }
 
 function preload() {
@@ -33,7 +30,6 @@ type Card = ReturnType<typeof createCard>;
 function createCard() {
   const box = $("[data-peek]");
   const frame = $("[data-peek-frame]");
-  const text = $("[data-peek-text]");
   let current: HTMLElement | null = null;
 
   const show = (item: HTMLElement) => {
@@ -42,7 +38,6 @@ function createCard() {
     current = item;
     item.setAttribute("data-picked", "");
     frame.replaceChildren(art(item));
-    text.textContent = $(".text", item).textContent;
     box.classList.add("on");
   };
 
@@ -99,7 +94,7 @@ function follow({ box, show, hide, current }: Card) {
     w = box.offsetWidth;
     h = box.offsetHeight;
   };
-  addEventListener("resize", measure, { passive: true });
+
   const open = (item: HTMLElement) => {
     if (item === current()) return;
     show(item);
@@ -133,7 +128,8 @@ function follow({ box, show, hide, current }: Card) {
   };
 
   const besidePointer = (cx: number, cy: number) => {
-    tx = cx + GAP + w > innerWidth - EDGE ? cx - w - GAP : cx + GAP;
+    const next = cx + GAP + w > innerWidth - EDGE ? cx - w - GAP : cx + GAP;
+    tx = Math.max(EDGE, Math.min(next, innerWidth - w - EDGE));
     ty = clampY(cy);
   };
 
@@ -143,7 +139,10 @@ function follow({ box, show, hide, current }: Card) {
     ty = clampY(name.top + name.height / 2);
   };
 
+  addEventListener("resize", hide);
+
   document.addEventListener("pointermove", (e) => {
+    if (e.pointerType === "touch") return;
     keyboard = false;
     px = e.clientX;
     py = e.clientY;
@@ -155,6 +154,12 @@ function follow({ box, show, hide, current }: Card) {
     moveTo(wasHidden);
   });
   document.documentElement.addEventListener("pointerleave", hide);
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") hide();
+  });
+  document.addEventListener("pointerdown", (e) => {
+    if (e.pointerType === "touch" || !itemOf(e.target)) hide();
+  });
 
   document.addEventListener("focusin", (e) => {
     const item = itemOf(e.target);
@@ -178,27 +183,13 @@ function follow({ box, show, hide, current }: Card) {
       if (keyboard) besideName(item);
       else {
         const under = itemOf(document.elementFromPoint(px, py));
-        if (under) open(under);
-        else hide();
+        if (under) {
+          open(under);
+          besidePointer(px, py);
+        } else hide();
       }
       moveTo(false);
     },
     { passive: true },
   );
-}
-
-function touch({ box, show, hide, current }: Card) {
-  box.classList.add("touch");
-  document.addEventListener("click", (e) => {
-    const item = itemOf(e.target);
-    if (!item) return hide();
-    const linked = item instanceof HTMLAnchorElement;
-    // The second tap on a linked project follows the link.
-    if (item === current() && linked) return;
-    e.preventDefault();
-    if (item === current()) return hide();
-    box.dataset.open = String(linked);
-    show(item);
-  });
-  addEventListener("scroll", hide, { passive: true });
 }

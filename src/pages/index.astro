@@ -2,7 +2,7 @@
 import Head from "../components/Head.astro";
 import ProjectRow from "../components/ProjectRow.astro";
 import TopBar from "../components/TopBar.astro";
-import { projects, socials, tagline } from "../data/projects";
+import { aside, email, intro, projects, socials, tagline } from "../data/projects";
 import { catalog } from "../lib/catalog";
 
 const description = tagline;
@@ -30,14 +30,14 @@ const person = {
 
     <main id="top">
       <section class="intro">
-        <p class="mono count">Projects <sup>({projects.length})</sup></p>
-        <p class="lede">{tagline}</p>
+        <h1 class="mono count">Projects <sup>({projects.length})</sup></h1>
+        <p class="lede">{intro} <span>{aside}</span></p>
       </section>
 
       <div class="sections" data-sections>
         {
           catalog.map((section) => (
-            <section class="section" aria-labelledby={`section-${section.status}`}>
+            <section class:list={["section", section.status]} aria-labelledby={`section-${section.status}`}>
               <h2 class="label mono" id={`section-${section.status}`}>
                 {section.label} ({section.entries.length})
               </h2>
@@ -52,9 +52,21 @@ const person = {
       </div>
     </main>
 
+    <footer>
+      <a class="email" href={`mailto:${email}`}>{email}</a>
+      <nav class="mono" aria-label="Social profiles">
+        {
+          socials.map((s) => (
+            <a href={s.url} target="_blank" rel="me noopener">
+              {s.name} <span aria-hidden="true">↗</span>
+            </a>
+          ))
+        }
+      </nav>
+    </footer>
+
     <div class="peek" data-peek aria-hidden="true">
       <div class="peek-frame" data-peek-frame></div>
-      <p class="peek-text" data-peek-text></p>
     </div>
 
     <script>
