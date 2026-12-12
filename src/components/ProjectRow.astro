@@ -22,18 +22,8 @@ const link = project.url ? { href: project.url, target: "_blank", rel: "noopener
       <span class:list={["state", project.status]}>{entry.status}</span>
     </span>
     <span class="text">{project.text}</span>
-    {
-      project.url ? (
-        <span class="go">
-          <span aria-hidden="true">↗</span>
-          <span class="visually-hidden">(opens in a new tab)</span>
-        </span>
-      ) : (
-        <span class="go" aria-hidden="true">
-          —
-        </span>
-      )
-    }
+    <span class="go" aria-hidden="true">{project.url ? "↗" : "—"}</span>
+    {project.url && <span class="visually-hidden">(opens in a new tab)</span>}
   </Item>
   {
     entry.shot && (

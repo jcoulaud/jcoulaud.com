@@ -305,6 +305,7 @@ main {
 }
 
 .name {
+  justify-self: start;
   font-size: var(--name-size);
   font-weight: 600;
   line-height: 0.98;
@@ -338,7 +339,7 @@ main {
 }
 
 :root:not([data-view="list"]) {
-  .state {
+  .sections .state {
     display: none;
   }
 
@@ -369,7 +370,7 @@ main {
 }
 
 @media (hover: hover) {
-  :root:not([data-view="list"]) .section:has(.item:hover) .row:not(:hover) .name {
+  :root:not([data-view="list"]) .section:has(.item:hover) .row:not(:hover, :has(:focus-visible, [data-picked])) .name {
     opacity: 0.35;
   }
   :root:not([data-view="list"]) .row:hover .item .name,
@@ -660,34 +661,48 @@ footer a:hover {
 }
 
 /* Touch visitors can enlarge a screenshot separately from the project link. */
-.thumbnail {
+.thumbnail,
+.enlarged {
   display: none;
 }
 
-@media (hover: none) {
-  :root:not([data-view="list"]) .row:has(.thumbnail) {
-    position: relative;
-  }
+@supports selector(:popover-open) {
+  @media (hover: none) {
+    .row:has(.thumbnail) {
+      position: relative;
+    }
 
-  :root:not([data-view="list"]) .row:has(.thumbnail) .text {
-    padding-right: 68px;
-    min-height: 36px;
-  }
+    .row:has(.thumbnail) .text {
+      padding-right: 68px;
+      min-height: 36px;
+    }
 
-  :root:not([data-view="list"]) .thumbnail {
-    display: grid;
-    align-items: center;
-    position: absolute;
-    right: 0;
-    bottom: 10px;
-    width: 56px;
-    min-height: 44px;
-  }
+    .thumbnail {
+      display: grid;
+      align-items: center;
+      position: absolute;
+      right: 0;
+      bottom: 10px;
+      width: 56px;
+      min-height: 44px;
+    }
 
-  .thumbnail img {
-    width: 100%;
-    border-radius: 3px;
-    box-shadow: 0 0 0 1px var(--line);
+    @media (min-width: 720px) {
+      [data-view="list"] .item {
+        padding-right: 68px;
+        min-height: 64px;
+      }
+      [data-view="list"] .row:has(.thumbnail) .text {
+        padding-right: 0;
+        min-height: auto;
+      }
+    }
+
+    .thumbnail img {
+      width: 100%;
+      border-radius: 3px;
+      box-shadow: 0 0 0 1px var(--line);
+    }
   }
 }
 

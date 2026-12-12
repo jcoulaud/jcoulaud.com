@@ -24,7 +24,7 @@ export async function startGravity() {
   }
   const { Engine, Bodies, Body, Composite, Events, Mouse, MouseConstraint } = Matter;
 
-  const onScreen = $$(".item").filter((el) => {
+  const onScreen = $$(".name").filter((el) => {
     const r = el.getBoundingClientRect();
     return r.bottom > 0 && r.top < innerHeight;
   });

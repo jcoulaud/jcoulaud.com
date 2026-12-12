@@ -25,6 +25,11 @@ function itemOf(target: EventTarget | null) {
   return target instanceof Element ? target.closest<HTMLElement>(ITEM) : null;
 }
 
+// Full rows are links. Hover only the name so the card stays out of the way while reading.
+function hoveredItem(target: EventTarget | null) {
+  return target instanceof Element && target.matches(".name") ? itemOf(target) : null;
+}
+
 type Card = ReturnType<typeof createCard>;
 
 function createCard() {
@@ -147,7 +152,7 @@ function follow({ box, show, hide, current }: Card) {
     px = e.clientX;
     py = e.clientY;
     const wasHidden = !current();
-    const item = itemOf(e.target);
+    const item = hoveredItem(e.target);
     if (item) open(item);
     else hide();
     besidePointer(px, py);
@@ -182,7 +187,7 @@ function follow({ box, show, hide, current }: Card) {
       // The keyboard card follows its name. The pointer card switches to the name now under the pointer.
       if (keyboard) besideName(item);
       else {
-        const under = itemOf(document.elementFromPoint(px, py));
+        const under = hoveredItem(document.elementFromPoint(px, py));
         if (under) {
           open(under);
           besidePointer(px, py);
