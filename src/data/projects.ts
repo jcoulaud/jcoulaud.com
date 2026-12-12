@@ -239,8 +239,8 @@ export const projects: readonly Project[] = [
   },
 ];
 
-/** The line under my name on the page, in the share card and in its image. */
-export const intro = "I’m Julien. I’ve been building things on the internet since 2011.";
+/** I started building before the earliest project listed here. */
+export const intro = "I’m Julien. I’ve been building websites and apps since 2007.";
 export const aside = "Some made money. Some made no sense. I forgot a few.";
 export const tagline = `${intro} ${aside}`;
 export const email = "hello@jcoulaud.com";
