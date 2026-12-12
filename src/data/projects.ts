@@ -5,7 +5,7 @@ export interface Project {
   /** The year the project started. */
   year: number;
   status: Status;
-  /** One sentence, shown in the preview and in the list view. */
+  /** Short description shown in both views. */
   text: string;
   /** Leave out when the project is offline or its domain belongs to someone else now. */
   url?: string;
@@ -24,7 +24,7 @@ export const projects: readonly Project[] = [
     year: 2026,
     status: "active",
     icon: "shipmail.png",
-    text: "Custom professional email addresses, set up in minutes.",
+    text: "Email and calendars on your own domain.",
     url: "https://shipmail.to",
   },
   {
@@ -32,7 +32,7 @@ export const projects: readonly Project[] = [
     year: 2026,
     status: "active",
     icon: "dinghy.svg",
-    text: "Open-source live chat for your website, for solo founders and small teams.",
+    text: "Open-source live chat you can run on one small server.",
     url: "https://dinghy.chat",
   },
   {
@@ -40,7 +40,7 @@ export const projects: readonly Project[] = [
     year: 2026,
     status: "active",
     icon: "ai-token-usage.svg",
-    text: "Shows your Claude Code, Codex and Antigravity limits in the Mac menu bar, and when each one resets.",
+    text: "Claude Code, Codex and Antigravity limits in your Mac menu bar.",
     url: "https://aitokenusage.app",
   },
   {
@@ -48,7 +48,7 @@ export const projects: readonly Project[] = [
     year: 2026,
     status: "active",
     icon: "accordic.png",
-    text: "One library for the skills and connectors of every AI app on your Mac, shared with your team.",
+    text: "One shared library for your team’s AI skills and connectors.",
     url: "https://www.accordic.ai",
   },
   {
@@ -56,7 +56,7 @@ export const projects: readonly Project[] = [
     year: 2026,
     status: "active",
     icon: "corpus-bridge.png",
-    text: "Assesses the records a business already has and finds AI labs that pay to license them.",
+    text: "Helps businesses license their data to AI labs.",
     url: "https://corpusbridge.com",
   },
   {
@@ -64,7 +64,7 @@ export const projects: readonly Project[] = [
     year: 2026,
     status: "active",
     icon: "jeux-de-papi.png",
-    text: "Simple French games for grandparents, in large type, with no ads and no account.",
+    text: "I made ad-free French games for grandparents, with large type.",
     url: "https://jeux-papi.fr",
   },
   {
@@ -220,7 +220,7 @@ export const projects: readonly Project[] = [
     status: "acquired",
     sold: 2017,
     icon: "plany.png",
-    text: "Scheduled Instagram posts from a computer.",
+    text: "I built Plany to schedule Instagram posts from a computer. I sold it the same year.",
     url: "https://www.plany.io",
   },
   {
@@ -240,7 +240,10 @@ export const projects: readonly Project[] = [
 ];
 
 /** The line under my name on the page, in the share card and in its image. */
-export const tagline = "I build things for the internet. About 15 years of them. I don't remember most.";
+export const intro = "I’m Julien. I’ve been building things on the internet since 2011.";
+export const aside = "Some made money. Some made no sense. I forgot a few.";
+export const tagline = `${intro} ${aside}`;
+export const email = "hello@jcoulaud.com";
 
 export const socials = [
   { name: "X", url: "https://x.com/JulienCoulaud" },
@@ -251,8 +254,8 @@ export const socials = [
 /** The page shows one section per status, in this order. */
 export const sections: readonly { status: Status; label: string }[] = [
   { status: "active", label: "Active" },
-  { status: "unmaintained", label: "Unmaintained" },
   { status: "acquired", label: "Sold" },
+  { status: "unmaintained", label: "Unmaintained" },
   { status: "discontinued", label: "Archived" },
 ];
 

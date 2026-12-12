@@ -1,4 +1,5 @@
 ---
+import { slug } from "../data/projects";
 import type { Entry } from "../lib/catalog";
 
 interface Props {
@@ -7,6 +8,7 @@ interface Props {
 
 const { entry } = Astro.props;
 const { project } = entry;
+const previewId = `preview-${slug(project)}`;
 // A project without a link is plain text. It still shows its preview on hover.
 const Item = project.url ? "a" : "div";
 const link = project.url ? { href: project.url, target: "_blank", rel: "noopener" } : {};
@@ -20,17 +22,23 @@ const link = project.url ? { href: project.url, target: "_blank", rel: "noopener
       <span class:list={["state", project.status]}>{entry.status}</span>
     </span>
     <span class="text">{project.text}</span>
-    {
-      project.url ? (
-        <span class="go mono">
-          <span aria-hidden="true">↗</span>
-          <span class="visually-hidden">(opens in a new tab)</span>
-        </span>
-      ) : (
-        <span class="go mono" aria-hidden="true">
-          —
-        </span>
-      )
-    }
+    <span class="go" aria-hidden="true">{project.url ? "↗" : "—"}</span>
+    {project.url && <span class="visually-hidden">(opens in a new tab)</span>}
   </Item>
+  {
+    entry.shot && (
+      <>
+        <button class="thumbnail" popovertarget={previewId} aria-label={`Preview ${project.name}`}>
+          <img src={entry.shot} alt="" loading="lazy" />
+        </button>
+        <div class="enlarged" popover="auto" id={previewId}>
+          <img src={entry.shot} alt={`${project.name} screenshot`} loading="lazy" />
+          <span>{project.name}</span>
+          <button class="mono" popovertarget={previewId} popovertargetaction="hide">
+            Close ×
+          </button>
+        </div>
+      </>
+    )
+  }
 </li>

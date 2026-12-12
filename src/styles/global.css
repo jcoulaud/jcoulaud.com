@@ -7,7 +7,7 @@
   --sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
   --mono: "Geist Mono Variable", ui-monospace, monospace;
   --pad: clamp(16px, 2.2vw, 28px);
-  --name-size: clamp(44px, 9.4vw, 148px);
+  --name-size: min(8.3vw, 136px);
   --spring: cubic-bezier(0.5, 1.6, 0.4, 1);
   --swift: cubic-bezier(0.7, 0, 0.2, 1);
   /* Stacking, bottom to top. */
@@ -256,7 +256,7 @@ main {
 .intro {
   display: grid;
   gap: 20px;
-  padding: clamp(64px, 14vh, 160px) 0 clamp(28px, 5vh, 56px);
+  padding: clamp(48px, 9vh, 108px) 0 clamp(32px, 5vh, 56px);
 }
 
 .count sup {
@@ -264,12 +264,17 @@ main {
 }
 
 .lede {
-  max-width: 34ch;
+  max-width: 31ch;
   font-size: clamp(20px, 2vw, 26px);
   font-weight: 450;
   line-height: 1.25;
   letter-spacing: -0.02em;
-  text-wrap: pretty;
+  text-wrap: balance;
+}
+
+.lede span {
+  display: block;
+  color: var(--muted);
 }
 
 /* Sections: one per status, each with a label above a rule. */
@@ -289,60 +294,90 @@ main {
   list-style: none;
 }
 
-/* Index view: one giant name per line. Older projects fade. */
-.row {
-  opacity: var(--memory);
-  transition: opacity 0.35s ease;
-}
-
+/* Index view. Keep the date next to the name and the description at the right. */
 .item {
-  display: inline-flex;
-  /* The year and status sit at the middle of the name's capital letters. */
+  display: flex;
   align-items: center;
   gap: clamp(14px, 1.8vw, 28px);
   position: relative;
   padding: 0.02em 0;
-  outline-offset: 6px;
+  outline-offset: 4px;
 }
 
 .name {
+  justify-self: start;
   font-size: var(--name-size);
   font-weight: 600;
-  line-height: 0.94;
+  line-height: 0.98;
   letter-spacing: -0.055em;
-  white-space: nowrap;
+  text-wrap: balance;
 }
 
 .meta {
   display: flex;
   flex-direction: column;
   gap: 2px;
-  margin-top: calc(var(--name-size) * -0.04);
-  font-size: 10.5px;
+  font-size: 11px;
   line-height: 1.2;
 }
 
+.text,
+.go,
 .state {
   color: var(--muted);
 }
 
-/* In the index view, the description and the new tab note are read by screen readers but not shown. */
-:root:not([data-view="list"]) :is(.text, .go) {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
+.text {
+  font-size: clamp(15px, 1.25vw, 19px);
+  line-height: 1.35;
+  text-wrap: pretty;
 }
 
-/* Pointing at a name, or focusing it, dims the others. */
-:root:not([data-view="list"]) .sections:has(.item:is(:hover, :focus-visible, [data-picked])) .row {
-  opacity: 0.12;
+.go {
+  margin-left: auto;
+  font-size: 22px;
 }
 
-:root:not([data-view="list"]) .sections .row:has(.item:is(:hover, :focus-visible, [data-picked])) {
-  opacity: 1;
+:root:not([data-view="list"]) {
+  .sections .state {
+    display: none;
+  }
+
+  .item {
+    padding: 0.35vw 0;
+  }
+
+  .name {
+    opacity: max(0.55, var(--memory, 1));
+    transition: opacity 0.35s;
+  }
+
+  .text {
+    margin-left: auto;
+    flex: 0 0 25%;
+  }
+
+  .go {
+    margin-left: 0;
+    flex: 0 0 1em;
+    text-align: right;
+  }
+
+  .row:has(:focus-visible, [data-picked]) .name,
+  .acquired .name {
+    opacity: 1;
+  }
+}
+
+@media (hover: hover) {
+  :root:not([data-view="list"]) .section:has(.item:hover) .row:not(:hover, :has(:focus-visible, [data-picked])) .name {
+    opacity: 0.35;
+  }
+  :root:not([data-view="list"]) .row:hover .item .name,
+  .item:hover .go {
+    opacity: 1;
+    color: var(--ink);
+  }
 }
 
 .item:focus-visible .name {
@@ -352,7 +387,6 @@ main {
 
 /* List view: a table. */
 [data-view="list"] .row {
-  opacity: 1;
   border-top: 1px solid var(--line);
 }
 
@@ -370,7 +404,7 @@ main {
 
 [data-view="list"] .item {
   display: grid;
-  grid-template-columns: minmax(140px, 1.1fr) 2fr 130px 20px;
+  grid-template-columns: minmax(140px, 1.1fr) 2fr 130px 24px;
   grid-template-areas: "name text meta go";
   align-items: baseline;
   gap: 16px;
@@ -404,12 +438,44 @@ main {
 
 [data-view="list"] .go {
   grid-area: go;
+  font-size: 17px;
   justify-self: end;
   color: var(--muted);
 }
 
 [data-view="list"] .row:has(.item:hover) {
   background: color-mix(in oklab, var(--ink) 4%, transparent);
+}
+
+footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 24px;
+  border-top: 1px solid var(--line);
+  padding: 28px 0 48px;
+  margin: 0 var(--pad);
+}
+
+.email {
+  font-size: clamp(24px, 3.2vw, 56px);
+  letter-spacing: -0.045em;
+  font-weight: 500;
+}
+
+footer nav {
+  display: flex;
+  gap: 22px;
+}
+
+footer a {
+  padding: 10px 0;
+}
+
+footer a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
 }
 
 /* The preview card. */
@@ -467,44 +533,6 @@ main {
   font-size: 64px;
   font-weight: 600;
   letter-spacing: -0.05em;
-}
-
-.peek-text {
-  width: fit-content;
-  max-width: 100%;
-  margin-top: 10px;
-  padding: 14px 16px;
-  border-radius: 6px;
-  background: var(--ink);
-  color: var(--paper);
-  font-size: clamp(17px, 1.4vw, 21px);
-  font-weight: 450;
-  line-height: 1.3;
-  letter-spacing: -0.015em;
-}
-
-/* On a touch screen the card sits at the bottom of the screen. */
-.peek.touch {
-  top: auto;
-  right: 16px;
-  bottom: max(16px, env(safe-area-inset-bottom));
-  left: 16px;
-  width: auto;
-  max-width: 420px;
-  margin: 0 auto;
-  transform: translateY(12px);
-  transition:
-    opacity 0.2s ease,
-    transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-.peek.touch.on {
-  transform: none;
-}
-
-.peek.touch[data-open="true"] .peek-text::after {
-  content: " Tap again to open.";
-  opacity: 0.6;
 }
 
 /* The switch between index and list morphs each name. */
@@ -576,37 +604,43 @@ main {
   }
 }
 
-/* Phones: the description shows under each name, and the top bar keeps one link. */
+@media (max-width: 719px), (hover: none) {
+  :root:not([data-view="list"]) {
+    .item {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-areas: "name meta" "text text";
+      gap: 6px 12px;
+      padding: 10px 0 14px;
+      width: 100%;
+    }
+
+    .name {
+      grid-area: name;
+      font-size: clamp(35px, 10vw, 56px);
+      overflow-wrap: anywhere;
+    }
+
+    .meta {
+      grid-area: meta;
+    }
+
+    .text {
+      grid-area: text;
+      max-width: 40ch;
+      margin-left: 0;
+    }
+
+    .item .go {
+      display: none;
+    }
+  }
+}
+
 @media (max-width: 719px) {
-  .item {
-    flex-wrap: wrap;
-    column-gap: 0.4em;
-    padding: 6px 0 14px;
-  }
-
-  .name {
-    white-space: normal;
-  }
-
-  :root:not([data-view="list"]) .text {
-    position: static;
-    flex-basis: 100%;
-    width: auto;
-    max-width: 36ch;
-    height: auto;
-    overflow: visible;
-    clip-path: none;
-    color: var(--muted);
-    font-size: 15px;
-    line-height: 1.35;
-    white-space: normal;
-  }
-
   [data-view="list"] .item {
     grid-template-columns: 1fr auto;
-    grid-template-areas:
-      "name meta"
-      "text text";
+    grid-template-areas: "name meta" "text text";
     gap: 4px 12px;
   }
 
@@ -615,18 +649,97 @@ main {
     align-items: flex-end;
   }
 
-  [data-view="list"] .go {
-    display: none;
-  }
-
+  [data-view="list"] .item .go,
   .elsewhere li:not(:first-child) {
     display: none;
   }
+
+  footer {
+    gap: 4px;
+    padding: 18px 0 32px;
+  }
+}
+
+/* Touch visitors can enlarge a screenshot separately from the project link. */
+.thumbnail,
+.enlarged {
+  display: none;
+}
+
+@supports selector(:popover-open) {
+  @media (hover: none) {
+    .row:has(.thumbnail) {
+      position: relative;
+    }
+
+    .row:has(.thumbnail) .text {
+      padding-right: 68px;
+      min-height: 36px;
+    }
+
+    .thumbnail {
+      display: grid;
+      align-items: center;
+      position: absolute;
+      right: 0;
+      bottom: 10px;
+      width: 56px;
+      min-height: 44px;
+    }
+
+    @media (min-width: 720px) {
+      [data-view="list"] .item {
+        padding-right: 68px;
+        min-height: 64px;
+      }
+      [data-view="list"] .row:has(.thumbnail) .text {
+        padding-right: 0;
+        min-height: auto;
+      }
+    }
+
+    .thumbnail img {
+      width: 100%;
+      border-radius: 3px;
+      box-shadow: 0 0 0 1px var(--line);
+    }
+  }
+}
+
+.enlarged {
+  width: min(92vw, 800px);
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.enlarged::backdrop {
+  background: rgb(0 0 0 / 0.65);
+}
+
+.enlarged:popover-open {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.enlarged span,
+.enlarged button {
+  padding: 14px;
+}
+
+.enlarged img {
+  width: 100%;
+  max-height: 72dvh;
+  object-fit: contain;
 }
 
 /* Faded names stay fully readable for visitors who asked for more contrast. */
 @media (prefers-contrast: more) {
-  .row {
+  .name {
     /* A visitor setting beats every fade, including the dimming on hover. */
     opacity: 1 !important;
   }
