@@ -17,7 +17,7 @@ body { margin: 0; width: 1200px; height: 630px; box-sizing: border-box; padding:
 .who img { width: 80px; height: 80px; border-radius: 50%; }
 .bar span:last-child { color: #8f8c85; text-transform: none; }
 p { margin: 0; font-weight: 600; font-size: 73px; line-height: 1; letter-spacing: -.045em; text-wrap: balance; }
-p span { color: #8f8c85; }
+p span { display: block; color: #8f8c85; }
 </style></head><body>
 <div class="bar"><span class="who"><img src="${file("assets/avatar.jpg", "image/jpeg")}" />Julien Coulaud</span><span>jcoulaud.com</span></div>
 <p>${intro} <span>${aside}</span></p>
