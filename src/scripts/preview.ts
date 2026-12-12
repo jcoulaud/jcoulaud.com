@@ -87,7 +87,7 @@ function follow({ box, show, hide, current }: Card) {
   let vx = 0;
   let running = false;
   // Where the pointer was last, to find the name under it after a scroll.
-  let px = 0;
+  let px: number | null = null;
   let py = 0;
   // True while the keyboard, not the pointer, placed the card.
   let keyboard = false;
@@ -144,26 +144,35 @@ function follow({ box, show, hide, current }: Card) {
     ty = clampY(name.top + name.height / 2);
   };
 
-  addEventListener("resize", hide);
+  const clearPointer = () => {
+    px = null;
+    hide();
+  };
 
+  const track = (target: EventTarget | null) => {
+    if (px === null) return;
+    const item = hoveredItem(target);
+    if (!item) return hide();
+    const wasHidden = !current();
+    open(item);
+    besidePointer(px, py);
+    moveTo(wasHidden);
+  };
+
+  addEventListener("resize", clearPointer);
   document.addEventListener("pointermove", (e) => {
     if (e.pointerType === "touch") return;
     keyboard = false;
     px = e.clientX;
     py = e.clientY;
-    const wasHidden = !current();
-    const item = hoveredItem(e.target);
-    if (item) open(item);
-    else hide();
-    besidePointer(px, py);
-    moveTo(wasHidden);
+    track(e.target);
   });
-  document.documentElement.addEventListener("pointerleave", hide);
+  document.documentElement.addEventListener("pointerleave", clearPointer);
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") hide();
+    if (e.key === "Escape") clearPointer();
   });
   document.addEventListener("pointerdown", (e) => {
-    if (e.pointerType === "touch" || !itemOf(e.target)) hide();
+    if (e.pointerType === "touch" || !itemOf(e.target)) clearPointer();
   });
 
   document.addEventListener("focusin", (e) => {
@@ -182,17 +191,14 @@ function follow({ box, show, hide, current }: Card) {
   addEventListener(
     "scroll",
     () => {
+      // A gap can hide the card while the pointer stays still over the scrolling page.
+      if (!keyboard) {
+        if (px !== null) track(document.elementFromPoint(px, py));
+        return;
+      }
       const item = current();
       if (!item) return;
-      // The keyboard card follows its name. The pointer card switches to the name now under the pointer.
-      if (keyboard) besideName(item);
-      else {
-        const under = hoveredItem(document.elementFromPoint(px, py));
-        if (under) {
-          open(under);
-          besidePointer(px, py);
-        } else hide();
-      }
+      besideName(item);
       moveTo(false);
     },
     { passive: true },
